@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengumuman Nilai TKA - SMP Negeri 3 Sindue</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f2f5;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 450px;
+            padding: 28px;
+            box-sizing: border-box;
+            text-align: center;
+            margin: 20px;
+        }
+        .header img {
+            width: 80px;
+            margin-bottom: 10px;
+        }
+        h2 {
+            color: #1a365d;
+            margin-bottom: 5px;
+            font-size: 22px;
+        }
+        h3 {
+            color: #4a5568;
+            margin-top: 0;
+            font-weight: 500;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+        .form-group {
+            text-align: left;
+            margin-bottom: 18px;
+        }
+        label {
+            display: block;
+            margin-bottom: 6px;
+            color: #4a5568;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        input [type="text"], input[type="password"] {
+            width: 100%;
+            padding: 12px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 15px;
+            transition: all 0.3s;
+        }
+        input:focus {
+            border-color: #3182ce;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.2);
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #3182ce;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+            margin-top: 10px;
+        }
+        button:hover {
+            background: #2b6cb0;
+        }
+        .error {
+            color: #e53e3e;
+            margin-top: 12px;
+            font-size: 14px;
+            display: none;
+            background: #fff5f5;
+            padding: 8px;
+            border-radius: 6px;
+            border: 1px solid #fed7d7;
+        }
+        .result-box {
+            display: none;
+            text-align: left;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        .result-header {
+            background: #ebf8ff;
+            border-left: 4px solid #3182ce;
+            padding: 12px;
+            margin-bottom: 20px;
+            border-radius: 0 8px 8px 0;
+        }
+        .result-header table {
+            width: 100%;
+        }
+        .result-header td {
+            padding: 3px 0;
+            font-size: 14px;
+        }
+        .score-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        .score-table th, .score-table td {
+            border: 1px solid #e2e8f0;
+            padding: 12px;
+            text-align: center;
+            font-size: 14px;
+        }
+        .score-table th {
+            background: #f7fafc;
+            color: #4a5568;
+        }
+        .badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .Memadai { background: #feebc8; color: #c05621; }
+        .Baik { background: #c6f6d5; color: #22543d; }
+        .Kurang { background: #fed7d7; color: #9b2c2c; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/9/9c/Logo_Tut_Wuri_Handayani.png" alt="Logo Sekolah">
+        <h2>SMP Negeri 3 Sindue</h2>
+        <h3>Pengumuman Hasil Nilai TKA T.A 2025/2026</h3>
+    </div>
+
+    <div id="loginForm">
+        <div class="form-group">
+            <label for="username">Username (NISN)</label>
+            <input type="text" id="username" placeholder="Masukkan NISN Anda" required>
+        </div>
+        <div class="form-group">
+            <label for="password">Password (NISN)</label>
+            <input type="password" id="password" placeholder="Masukkan NISN Anda" required>
+        </div>
+        <button onclick="prosesLogin()">Lihat Nilai</button>
+        <div id="errorMsg" class="error">NISN tidak ditemukan atau password salah!</div>
+    </div>
+
+    <div id="resultBox" class="result-box">
+        <div class="result-header">
+            <table>
+                <tr><td style="width: 100px; font-weight: bold;">Nama</td><td>: <span id="resNama"></span></td></tr>
+                <tr><td style="font-weight: bold;">NISN</td><td>: <span id="resNisn"></span></td></tr>
+                <tr><td style="font-weight: bold;">No. Urut</td><td>: <span id="resNo"></span></td></tr>
+            </table>
+        </div>
+
+        <table class="score-table">
+            <thead>
+                <tr>
+                    <th>Mata Pelajaran</th>
+                    <th>Nilai</th>
+                    <th>Keterangan</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td style="text-align: left; font-weight: 500;">Matematika</td>
+                    <td id="nilaiMat" style="font-weight: bold;">-</td>
+                    <td><span id="ketMat" class="badge"></span></td>
+                </tr>
+                <tr>
+                    <td style="text-align: left; font-weight: 500;">Bahasa Indonesia</td>
+                    <td id="nilaiIndo" style="font-weight: bold;">-</td>
+                    <td><span id="ketIndo" class="badge"></span></td>
+                </tr>
+            </tbody>
+        </table>
+        <button onclick="logout()" style="background: #718096;">Kembali</button>
+    </div>
+</div>
+
+<script>
+    // Data Lengkap Siswa Hasil Import dari Prompt
+    const dataSiswa = {
+        "0107948117": { no: 1, nama: "NAFILAH", mat: "36.67", ketMat: "Memadai", ind: "90.00", ketInd: "Baik" },
+        "0117435513": { no: 2, nama: "TRIA FAHIRA", mat: "40.00", ketMat: "Memadai", ind: "50.00", ketInd: "Memadai" },
+        "0099669347": { no: 3, nama: "ANGGI PANGESTU", mat: "33.33", ketMat: "Memadai", ind: "63.33", ketInd: "Memadai" },
+        "0118397709": { no: 4, nama: "GILANG", mat: "43.33", ketMat: "Memadai", ind: "56.67", ketInd: "Memadai" },
+        "0111714247": { no: 5, nama: "Fardan", mat: "43.33", ketMat: "Memadai", ind: "33.33", ketInd: "Kurang" },
+        "0115630138": { no: 6, nama: "BILAL", mat: "40.00", ketMat: "Memadai", ind: "43.33", ketInd: "Kurang" },
+        "0103321881": { no: 7, nama: "MOH. RIZQI MUJAHID", mat: "30.00", ketMat: "Kurang", ind: "70.00", ketInd: "Memadai" },
+        "0114552445": { no: 8, nama: "AISYA", mat: "40.00", ketMat: "Memadai", ind: "56.67", ketInd: "Memadai" },
+        "3104776648": { no: 9, nama: "JIHAN", mat: "40.00", ketMat: "Memadai", ind: "63.33", ketInd: "Memadai" },
+        "0109037893": { no: 10, nama: "IMUT", mat: "33.33", ketMat: "Memadai", ind: "33.33", ketInd: "Kurang" },
+        "0106194702": { no: 11, nama: "DWI SRI OKTAvIANI", mat: "33.33", ketMat: "Memadai", ind: "40.00", ketInd: "Kurang" },
+        "0119710881": { no: 12, nama: "NUR AIN", mat: "36.67", ketMat: "Memadai", ind: "63.33", ketInd: "Memadai" },
+        "0105897879": { no: 13, nama: "DEFAHRI", mat: "23.33", ketMat: "Kurang", ind: "40.00", ketInd: "Kurang" },
+        "0117318460": { no: 14, nama: "EZA GIONINO", mat: "30.00", ketMat: "Kurang", ind: "56.67", ketInd: "Memadai" },
+        "0103932695": { no: 15, nama: "ILHAM HAKIM", mat: "40.00", ketMat: "Memadai", ind: "70.00", ketInd: "Memadai" },
+        "0116128619": { no: 16, nama: "ABIZAR", mat: "33.33", ketMat: "Memadai", ind: "36.67", ketInd: "Kurang" },
+        "0104234859": { no: 17, nama: "SYIRAJ AL FARIZI", mat: "53.33", ketMat: "Memadai", ind: "33.33", ketInd: "Kurang" },
+        "0102816294": { no: 18, nama: "NAURATUL JANNAH", mat: "23.33", ketMat: "Kurang", ind: "63.33", ketInd: "Memadai" },
+        "0096503725": { no: 19, nama: "MOH. FAHREZI", mat: "26.67", ketMat: "Kurang", ind: "30.00", ketInd: "Kurang" },
+        "0105611172": { no: 20, nama: "MUHAMMAD RASID RIDHO", mat: "50.00", ketMat: "Memadai", ind: "33.33", ketInd: "Kurang" },
+        "0116411025": { no: 21, nama: "ZAHRA PUTRI", mat: "30.00", ketMat: "Kurang", ind: "46.67", ketInd: "Kurang" },
+        "0107162344": { no: 22, nama: "Putra Salupingga", mat: "40.00", ketMat: "Memadai", ind: "60.00", ketInd: "Memadai" },
+        "0105822729": { no: 23, nama: "NURFAZILA SINGAL", mat: "23.33", ketMat: "Kurang", ind: "56.67", ketInd: "Memadai" },
+        "0105281125": { no: 24, nama: "SAFATUL JANNAH", mat: "23.33", ketMat: "Kurang", ind: "46.67", ketInd: "Kurang" },
+        "3097813505": { no: 25, nama: "NURINTAN", mat: "40.00", ketMat: "Memadai", ind: "83.33", ketInd: "Baik" },
+        "0111000775": { no: 26, nama: "MOH. YASIN MUBARAK", mat: "20.00", ketMat: "Kurang", ind: "23.33", ketInd: "Kurang" },
+        "0111314681": { no: 27, nama: "AFIQA", mat: "46.67", ketMat: "Memadai", ind: "56.67", ketInd: "Memadai" },
+        "0109161806": { no: 28, nama: "Fauzan", mat: "36.67", ketMat: "Memadai", ind: "60.00", ketInd: "Memadai" },
+        "0118168744": { no: 29, nama: "PINKI", mat: "46.67", ketMat: "Memadai", ind: "66.67", ketInd: "Memadai" },
+        "0109657864": { no: 30, nama: "DWI EGINA PUTRI", mat: "36.67", ketMat: "Memadai", ind: "63.33", ketInd: "Memadai" },
+        "0116705281": { no: 31, nama: "ZARA IRADATUL", mat: "30.00", ketMat: "Kurang", ind: "70.00", ketInd: "Memadai" },
+        "0104862304": { no: 32, nama: "SAFINA", mat: "20.00", ketMat: "Kurang", ind: "36.67", ketInd: "Kurang" },
+        "0107776230": { no: 33, nama: "NABILA", mat: "50.00", ketMat: "Memadai", ind: "56.67", ketInd: "Memadai" },
+        "0101313775": { no: 34, nama: "MOH. FAREL", mat: "33.33", ketMat: "Memadai", ind: "33.33", ketInd: "Kurang" },
+        "0103203473": { no: 35, nama: "RAIHAN AL FARIZI", mat: "30.00", ketMat: "Kurang", ind: "43.33", ketInd: "Kurang" },
+        "0102232402": { no: 36, nama: "MOH. RAFID", mat: "26.67", ketMat: "Kurang", ind: "63.33", ketInd: "Memadai" },
+        "0096093167": { no: 37, nama: "AIRA AHZARA", mat: "46.67", ketMat: "Memadai", ind: "53.33", ketInd: "Memadai" },
+        "0093176779": { no: 38, nama: "Nawal", mat: "33.33", ketMat: "Memadai", ind: "53.33", ketInd: "Memadai" },
+        "0108496090": { no: 39, nama: "Rifan", mat: "36.67", ketMat: "Memadai", ind: "36.67", ketInd: "Kurang" },
+        "0082365069": { no: 40, nama: "FAIZAN", mat: "36.67", ketMat: "Memadai", ind: "36.67", ketInd: "Kurang" },
+        "0106969911": { no: 41, nama: "ZAKI MUBARAK", mat: "26.67", ketMat: "Kurang", ind: "46.67", ketInd: "Kurang" },
+        "0115590096": { no: 42, nama: "IFFAH NAFSIYYAH", mat: "33.33", ketMat: "Memadai", ind: "70.00", ketInd: "Memadai" },
+        "0113258231": { no: 43, nama: "ALZA RESYA FAHIRA", mat: "36.67", ketMat: "Memadai", ind: "63.33", ketInd: "Memadai" },
+        "0107374746": { no: 44, nama: "DION REVANO", mat: "23.33", ketMat: "Kurang", ind: "50.00", ketInd: "Memadai" },
+        "0107830763": { no: 45, nama: "KARINA", mat: "30.00", ketMat: "Kurang", ind: "66.67", ketInd: "Memadai" },
+        "0114290398": { no: 46, nama: "GEYZAN AL ISLAMI", mat: "30.00", ketMat: "Kurang", ind: "46.67", ketInd: "Kurang" },
+        "0105344817": { no: 47, nama: "AZHABUL ZIDNI", mat: "43.33", ketMat: "Memadai", ind: "56.67", ketInd: "Memadai" },
+        "0105855118": { no: 48, nama: "DEA", mat: "46.67", ketMat: "Memadai", ind: "56.67", ketInd: "Memadai" },
+        "0113409909": { no: 49, nama: "RINDY AULIA SYAFITRI", mat: "30.00", ketMat: "Kurang", ind: "60.00", ketInd: "Memadai" },
+        "0094334971": { no: 50, nama: "Putri Okta Olivia", mat: "43.33", ketMat: "Memadai", ind: "46.67", ketInd: "Kurang" },
+        "0114891853": { no: 51, nama: "GILANG RAMADHAN", mat: "36.67", ketMat: "Memadai", ind: "66.67", ketInd: "Memadai" },
+        "0093549909": { no: 52, nama: "ANDRIAS", mat: "46.67", ketMat: "Memadai", ind: "50.00", ketInd: "Memadai" },
+        "0104743537": { no: 53, nama: "AHMAD HILAL", mat: "43.33", ketMat: "Memadai", ind: "23.33", ketInd: "Kurang" },
+        "0114962015": { no: 54, nama: "DIRVA", mat: "36.67", ketMat: "Memadai", ind: "53.33", ketInd: "Memadai" },
+        "0084450416": { no: 55, nama: "RAHMAD WAFIQ", mat: "43.33", ketMat: "Memadai", ind: "50.00", ketInd: "Memadai" },
+        "0118953959": { no: 56, nama: "ANASTASYA PRATIWI", mat: "23.33", ketMat: "Kurang", ind: "40.00", ketInd: "Kurang" },
+        "0102642815": { no: 57, nama: "ARUM", mat: "26.67", ketMat: "Kurang", ind: "26.67", ketInd: "Kurang" },
+        "0104128529": { no: 58, nama: "MEHRUNISA ZAYANI PUTRI ASTUM", mat: "33.33", ketMat: "Memadai", ind: "73.33", ketInd: "Memadai" },
+        "0117743795": { no: 59, nama: "GERAL", mat: "33.33", ketMat: "Memadai", ind: "40.00", ketInd: "Kurang" },
+        "0109700472": { no: 60, nama: "ANANDA PUTRI AURELIA", mat: "40.00", ketMat: "Memadai", ind: "70.00", ketInd: "Memadai" },
+        "0119492066": { no: 61, nama: "PANCA FAIRUZ", mat: "33.33", ketMat: "Memadai", ind: "80.00", ketInd: "Baik" },
+        "0112844865": { no: 62, nama: "Zefanya Aprilisya", mat: "30.00", ketMat: "Kurang", ind: "30.00", ketInd: "Kurang" },
+        "0105854974": { no: 63, nama: "ZULFIKAR", mat: "26.67", ketMat: "Kurang", ind: "40.00", ketInd: "Kurang" },
+        "0106080249": { no: 64, nama: "ZAHIRA", mat: "56.67", ketMat: "Baik", ind: "53.33", ketInd: "Memadai" },
+        "0109173854": { no: 65, nama: "KEVIN ALFARO", mat: "33.33", ketMat: "Memadai", ind: "53.33", ketInd: "Memadai" },
+        "0108646466": { no: 66, nama: "REYHAN", mat: "33.33", ketMat: "Memadai", ind: "26.67", ketInd: "Kurang" },
+        "0103197256": { no: 67, nama: "JENI", mat: "30.00", ketMat: "Kurang", ind: "53.33", ketInd: "Memadai" },
+        "0118877688": { no: 68, nama: "VHITA", mat: "46.67", ketMat: "Memadai", ind: "40.00", ketInd: "Kurang" },
+        "0102727288": { no: 69, nama: "ABIL DALENTA ALFAKI", mat: "40.00", ketMat: "Memadai", ind: "50.00", ketInd: "Memadai" },
+        "0096621686": { no: 70, nama: "Fadel", mat: "26.67", ketMat: "Kurang", ind: "16.67", ketInd: "Kurang" },
+        "0077746597": { no: 71, nama: "AMAR", mat: "43.33", ketMat: "Memadai", ind: "33.33", ketInd: "Kurang" }
+    };
+
+    function prosesLogin() {
+        const user = document.getElementById("username").value.trim();
+        const pass = document.getElementById("password").value.trim();
+        const errorMsg = document.getElementById("errorMsg");
+
+        // Cek login (Username = NISN, Password = NISN)
+        if (dataSiswa[user] && user === pass) {
+            errorMsg.style.display = "none";
+            document.getElementById("loginForm").style.display = "none";
+            
+            // Masukkan data siswa ke tampilan
+            document.getElementById("resNama").innerText = dataSiswa[user].nama;
+            document.getElementById("resNisn").innerText = user;
+            document.getElementById("resNo").innerText = dataSiswa[user].no;
+            
+            document.getElementById("nilaiMat").innerText = dataSiswa[user].mat;
+            const badgeMat = document.getElementById("ketMat");
+            badgeMat.innerText = dataSiswa[user].ketMat;
+            badgeMat.className = "badge " + dataSiswa[user].ketMat;
+
+            document.getElementById("nilaiIndo").innerText = dataSiswa[user].ind;
+            const badgeInd = document.getElementById("ketIndo");
+            badgeInd.innerText = dataSiswa[user].ketInd;
+            badgeInd.className = "badge " + dataSiswa[user].ketInd;
+
+            document.getElementById("resultBox").style.display = "block";
+        } else {
+            errorMsg.style.display = "block";
+        }
+    }
+
+    function logout() {
+        document.getElementById("resultBox").style.display = "none";
+        document.getElementById("loginForm").style.display = "block";
+        document.getElementById("username").value = "";
+        document.getElementById("password").value = "";
+    }
+</script>
+</body>
+</html>
